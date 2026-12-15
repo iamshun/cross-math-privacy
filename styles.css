@@ -1,0 +1,126 @@
+:root {
+  color-scheme: light;
+  --ink: #172b31;
+  --paper: #f9f4e8;
+  --card: #fffdf6;
+  --teal: #195d53;
+  --lime: #dceaa6;
+  --gold: #ffc53d;
+  --border: #d6d8c9;
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: .19em;
+  overflow-wrap: anywhere;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: .5rem;
+  inset-inline-start: .5rem;
+  transform: translateY(-150%);
+  padding: .6rem .8rem;
+  background: var(--card);
+}
+
+.skip:focus { transform: none; }
+
+header {
+  color: var(--card);
+  background: var(--teal);
+}
+
+.wrap {
+  width: min(100% - 2rem, 49rem);
+  margin-inline: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.6rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+
+.tile {
+  display: grid;
+  flex: 0 0 3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: .65rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding-block: 1.2rem .25rem;
+}
+
+nav a {
+  padding: .43rem .83rem;
+  border: 1px solid var(--border);
+  border-radius: .7rem;
+  background: var(--lime);
+  font-weight: 650;
+}
+
+nav a:hover { background: var(--card); }
+
+article {
+  margin-block: 1.25rem;
+  padding: clamp(1.15rem, 5vw, 2.6rem);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--card);
+}
+
+article:focus { outline-offset: 3px; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1, article > h2 {
+  margin-block: 0 1rem;
+  color: var(--teal);
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+}
+h3 {
+  margin-block: 1.75rem .5rem;
+  font-size: 1.12rem;
+}
+
+p { margin-block: 0 .8rem; }
+
+.related {
+  margin-block: 1.25rem 0;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--border);
+}
+
+footer {
+  padding-block: .25rem 1.7rem;
+  font-size: .9rem;
+}
